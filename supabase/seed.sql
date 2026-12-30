@@ -1,6 +1,6 @@
 -- Demo data. Run after the migration.
 -- Users are created separately (Dashboard > Authentication > Users):
---   admin-a@demo.test and admin-b@demo.test (use throwaway passwords)
+--   admin-a and admin-b (use throwaway passwords)
 
 insert into schools (name) values
   ('Green Hill Academy'),
@@ -9,12 +9,12 @@ insert into schools (name) values
 insert into memberships (user_id, school_id, role)
 select u.id, s.id, 'admin'
 from auth.users u, schools s
-where u.email = 'admin-a@demo.test' and s.name = 'Green Hill Academy';
+where u.email = 'umohbarry@gmail.com' and s.name = 'Green Hill Academy';
 
 insert into memberships (user_id, school_id, role)
 select u.id, s.id, 'admin'
 from auth.users u, schools s
-where u.email = 'admin-b@demo.test' and s.name = 'Royal Crest College';
+where u.email = 'barry@mailinator.com' and s.name = 'Royal Crest College';
 
 insert into pupils (school_id, full_name, class_name)
 select s.id, v.full_name, v.class_name
